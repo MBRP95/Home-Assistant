@@ -1,0 +1,27 @@
+# Return-home / disarm routine
+alias: House - Disarm
+description: Disarms the alarm and prepares the house for arrival.
+trigger:
+  - platform: state
+    entity_id: input_boolean.arrival_trigger
+    to: "on"
+condition: []
+action:
+  - service: alarm_control_panel.alarm_disarm
+    target:
+      entity_id: alarm_control_panel.home_alarm
+    # Never publish the real alarm code.
+    # code: "REPLACE_LOCALLY"
+  - service: light.turn_on
+    target:
+      entity_id: light.living_room
+  - service: cover.open_cover
+    target:
+      entity_id: cover.living_room_shutter
+  - service: lock.unlock
+    target:
+      entity_id: lock.front_door
+  - service: notify.mobile_app
+    data:
+      message: "Welcome home."
+mode: single

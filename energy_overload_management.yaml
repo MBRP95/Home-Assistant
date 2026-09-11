@@ -1,0 +1,25 @@
+# Energy/load management
+alias: Energy - Overload Management
+description: Reduces electrical load when consumption becomes excessive.
+trigger:
+  - platform: numeric_state
+    entity_id: sensor.house_power
+    above: 4500
+condition: []
+action:
+  - service: notify.mobile_app
+    data:
+      message: "High electrical consumption detected."
+  - service: switch.turn_off
+    target:
+      entity_id:
+        - switch.non_essential_load_1
+        - switch.non_essential_load_2
+  - wait_for_trigger:
+      - platform: numeric_state
+        entity_id: sensor.house_power
+        below: 3500
+  - service: notify.mobile_app
+    data:
+      message: "Electrical consumption returned to a safer level."
+mode: restart
