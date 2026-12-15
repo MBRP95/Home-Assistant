@@ -44,6 +44,12 @@ Only the right-hand side is represented here, and only with placeholder IDs.
 
 Home Assistant automation YAML. No custom component. No pinned Home Assistant version is declared in the repository, so no version is claimed.
 
+## Diagram
+
+There is no live dashboard in this repository. The diagram lists the five public examples only.
+
+![Five sanitized Home Assistant examples](docs/examples.svg)
+
 ## Installation
 
 Do not import these files into a live system as they are. For each automation:
